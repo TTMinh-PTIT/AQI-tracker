@@ -141,7 +141,7 @@
                     {% set r_aqi = r.aqi %}
                     {% if r_aqi is none %}
                         {% set r_class = "unknown" %}
-                    {% if r_aqi <= 50 %}
+                    {% elif r_aqi <= 50 %}
                         {% set r_class = "good" %}
                     {% elif r_aqi <= 100 %}
                         {% set r_class = "moderate" %}

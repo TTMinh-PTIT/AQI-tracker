@@ -43,7 +43,7 @@
             {% if aqi is none %}
                 {% set status_class = "unknown" %}
                 {% set status_text = "Chưa có dữ liệu" %}
-            {% if aqi <= 50 %}
+            {% elif aqi <= 50 %}
                 {% set status_class = "good" %}
                 {% set status_text = "Tốt" %}
             {% elif aqi <= 100 %}
