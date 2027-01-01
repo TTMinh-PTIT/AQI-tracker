@@ -109,3 +109,4 @@ def dashboard_detail(request: Request, station_id: str):
         )
     finally:
         conn.close()
+        
