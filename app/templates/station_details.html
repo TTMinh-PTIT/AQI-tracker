@@ -30,6 +30,10 @@
         <a href="/dashboard" class="back-btn">&larr; Quay lại danh sách trạm</a>
 
         {% set aqi = current.aqi %}
+        {% if aqi is none %}
+            {% set status_class = "unknown" %}
+            {% set status_text = "Chưa có dữ liệu" %}
+            {% set reco_text = "Trạm này hiện chưa có dữ liệu đo mới nhất." %}
         {% if aqi <= 50 %}
             {% set status_class = "good" %}
             {% set status_text = "Tốt (Chất lượng không khí an toàn)" %}
@@ -135,6 +139,8 @@
                 <tbody>
                     {% for r in history %}
                     {% set r_aqi = r.aqi %}
+                    {% if r_aqi is none %}
+                        {% set r_class = "unknown" %}
                     {% if r_aqi <= 50 %}
                         {% set r_class = "good" %}
                     {% elif r_aqi <= 100 %}

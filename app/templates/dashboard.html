@@ -40,6 +40,9 @@
         <div class="station-grid">
             {% for s in stations %}
             {% set aqi = s.aqi %}
+            {% if aqi is none %}
+                {% set status_class = "unknown" %}
+                {% set status_text = "Chưa có dữ liệu" %}
             {% if aqi <= 50 %}
                 {% set status_class = "good" %}
                 {% set status_text = "Tốt" %}
@@ -63,8 +66,7 @@
             <div class="station-card">
                 <div class="card-header">
                     <h2 class="station-name">{{ s.name }}</h2>
-                    <span class="aqi-badge {{ status_class }}">{{ s.aqi }}</span>
-                </div>
+                    <span class="aqi-badge {{ status_class }}">{{ aqi if aqi is not none else '—' }}</span>                </div>
                 
                 <div class="card-body">
                     <div class="aqi-meta">

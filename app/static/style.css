@@ -440,3 +440,7 @@ tbody tr:hover {
   .metrics-grid { grid-template-columns: repeat(2, 1fr); }
   th, td { padding: 10px 12px; font-size: 0.8rem; }
 }
+.aqi-badge.unknown, .aqi-value.unknown {
+  background: var(--border);
+  color: var(--text-secondary);
+}
